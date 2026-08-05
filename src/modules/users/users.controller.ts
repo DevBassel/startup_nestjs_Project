@@ -2,7 +2,7 @@ import { Controller, Get, Body, Patch, Param, Delete } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { Roles } from '../auth/decorators/role.decorator';
-import { RolesType } from '../common/constants/Roles.enum';
+import { RolesType } from '../../common/constants/Roles.enum';
 
 @Controller('users')
 export class UsersController {

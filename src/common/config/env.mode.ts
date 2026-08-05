@@ -55,7 +55,6 @@ const buildEnv = (): IENV => ({
 
   log: {
     level: process.env.LOG_LEVEL!,
-    pretty: String(process.env.LOG_PRETTY).toLocaleLowerCase() === 'true',
   },
   files: {
     maxFileSize: Number(process.env.MAX_FILE_SIZE),

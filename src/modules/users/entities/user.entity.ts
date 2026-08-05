@@ -7,7 +7,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
-import { RolesType } from 'src/modules/common/constants/Roles.enum';
+import { RolesType } from 'src/common/constants/Roles.enum';
 
 @Entity()
 export class User {
@@ -27,6 +27,12 @@ export class User {
 
   @Column({ enum: RolesType, default: RolesType.USER })
   role: RolesType;
+
+  @Column({ default: false })
+  emailVerified: boolean;
+
+  @Column({ default: null, nullable: true })
+  jti: string;
 
   @CreateDateColumn()
   createdAt: Date;

@@ -2,13 +2,14 @@ import { NestFactory, Reflector } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { IAPP, ICORS, IENV } from './modules/common/config/env.interface';
+import { IAPP, ICORS, IENV } from './common/config/env.interface';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     rawBody: true,
   });
+
   const { name, apiPrefix, apiVersion, port } = app
     .get(ConfigService<IENV>)
     .getOrThrow<IAPP>('app');

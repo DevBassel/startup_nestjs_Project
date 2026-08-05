@@ -9,8 +9,10 @@ import { LoginUserDto } from './dto/login-user.dto';
 import { JwtService } from '@nestjs/jwt';
 import { User } from '../users/entities/user.entity';
 import { ConfigService } from '@nestjs/config';
-import { IENV, IJWT } from '../common/config/env.interface';
+import { IENV, IJWT } from '../../common/config/env.interface';
 import { JwtPayload } from './dto/jwt-payload.dto';
+import { randomUUID } from 'crypto';
+import { compare } from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -25,8 +27,10 @@ export class AuthService {
 
   async login(loginData: LoginUserDto) {
     const user = await this.userService.findOne({ email: loginData.email });
-    console.log(user);
     if (!user) throw new NotFoundException();
+
+    const check = await compare(loginData.password, user.password);
+    if (!check) throw new UnauthorizedException('invalid credentials');
 
     return this.returnUserCredential(user);
   }
@@ -35,7 +39,8 @@ export class AuthService {
     const verifyToken: JwtPayload = this.jwt.verify(refreshToken);
     if (!verifyToken) throw new UnauthorizedException();
 
-    if (verifyToken.type != 'refresh') throw new UnauthorizedException();
+    if (verifyToken.type != 'refresh')
+      throw new UnauthorizedException('token not valid');
 
     const user = await this.userService.findOne({ id: verifyToken.id });
     if (!user) throw new NotFoundException();
@@ -43,14 +48,16 @@ export class AuthService {
     return this.returnUserCredential(user);
   }
 
-  returnUserCredential(user: User) {
+  async returnUserCredential(user: User) {
     const payload = {
       id: user.id,
       role: user.role,
     };
+    const jti = randomUUID();
     const { accessExpiresIn, refreshExpiresIn } =
       this.config.getOrThrow<IJWT>('jwt');
 
+    await this.userService.update(user.id, { jti });
     return {
       access_token: this.jwt.sign(
         {
@@ -65,6 +72,7 @@ export class AuthService {
       refresh_token: this.jwt.sign(
         {
           type: 'refresh',
+          jti,
           ...payload,
         },
         {

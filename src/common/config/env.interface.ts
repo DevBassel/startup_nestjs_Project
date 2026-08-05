@@ -69,7 +69,6 @@ export interface Ithrottle {
 
 export interface Ilog {
   level: string;
-  pretty: boolean;
 }
 
 export interface IFiles {

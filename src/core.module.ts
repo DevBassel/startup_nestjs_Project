@@ -5,7 +5,8 @@ import { EnvSchema } from './common/config/env.schema';
 import { ConfigEnv } from './common/config/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { IDB, IENV, IJWT } from './common/config/env.interface';
-
+import { AppLoggerModule } from './common/logger/logger.module';
+import { TypeOrmDailyLogger } from './common/logger/typeorm-daily.logger';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -13,6 +14,7 @@ import { IDB, IENV, IJWT } from './common/config/env.interface';
       validationSchema: EnvSchema,
       load: [ConfigEnv],
     }),
+    AppLoggerModule,
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService<IENV>) => {
@@ -28,7 +30,7 @@ import { IDB, IENV, IJWT } from './common/config/env.interface';
           autoLoadEntities: true,
           synchronize: synchronize,
           logging: 'all',
-          logger: 'file',
+          logger: new TypeOrmDailyLogger('all'),
           entities: [__dirname + '/**/*.entity.{js,ts}'],
         };
       },

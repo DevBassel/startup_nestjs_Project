@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { RolesType } from 'src/modules/common/constants/Roles.enum';
+import { RolesType } from 'src/common/constants/Roles.enum';
 
 export type RequestWithUser = Request & {
   user: {

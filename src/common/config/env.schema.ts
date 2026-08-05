@@ -46,7 +46,6 @@ export const EnvSchema = joi.object({
 
   // Logging
   LOG_LEVEL: joi.string().required(),
-  LOG_PRETTY: joi.boolean().required(),
   // Files
   MAX_FILE_SIZE: joi.number().required(),
   MAX_FILES: joi.number().required(),

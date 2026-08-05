@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import CoreModule from './modules/core.module';
+import CoreModule from './core.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { APP_GUARD } from '@nestjs/core';
